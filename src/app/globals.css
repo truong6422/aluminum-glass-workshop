@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens ---------- */
+@theme {
+  /* Nền sáng, sạch: gợi cảm giác kính và ánh sáng tự nhiên */
+  --color-porcelain: #f7f7f5;
+  --color-mist: #eceef0;
+  --color-frost: #ffffff;
+
+  /* Kim loại: nhôm anodized và inox */
+  --color-aluminium: #b4bac0;
+  --color-steel: #7d858c;
+  --color-graphite: #3b4045;
+
+  /* Chữ phụ trên nền sáng. `steel` chỉ đạt 3.1:1 trên nền porcelain — dưới ngưỡng
+     4.5:1 của chữ nhỏ, nên nền sáng dùng màu này, còn `steel` để dành cho nền tối. */
+  --color-pewter: #5f676e;
+
+  /* Nhấn tối: khung nhôm sơn tĩnh điện đen */
+  --color-charcoal: #16181a;
+  --color-ink: #0d0e10;
+
+  /* Điểm nhấn ánh kính */
+  --color-glass: #6f9bb0;
+  --color-glass-soft: #a9c6d4;
+
+  --font-display: var(--font-manrope), system-ui, sans-serif;
+  --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
+
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-swift: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --animate-marquee: marquee 42s linear infinite;
+  --animate-sheen: sheen 3.2s var(--ease-silk) infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Vệt sáng quét ngang như ánh sáng trượt trên mặt kính */
+@keyframes sheen {
+  0% { background-position: -140% 0; }
+  100% { background-position: 240% 0; }
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    /* Lenis điều khiển scroll, tắt smooth gốc để tránh xung đột */
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: var(--color-porcelain);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-charcoal);
+    color: var(--color-porcelain);
+  }
+
+  ::-webkit-scrollbar { width: 9px; }
+  ::-webkit-scrollbar-track { background: var(--color-mist); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-aluminium);
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-steel); }
+
+  :focus-visible {
+    outline: 2px solid var(--color-glass);
+    outline-offset: 3px;
+  }
+
+  /* Tôn trọng người dùng tắt hiệu ứng chuyển động */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ---------- Utilities ---------- */
+
+/* Mặt kính mờ: dùng cho header dính và các thẻ nổi trên ảnh */
+@utility glass-panel {
+  background-color: color-mix(in oklab, var(--color-frost) 72%, transparent);
+  backdrop-filter: blur(14px) saturate(1.3);
+  border: 1px solid color-mix(in oklab, var(--color-aluminium) 45%, transparent);
+}
+
+/* Dải kim loại chải: nền cho các mảng nhấn */
+@utility brushed-metal {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-mist) 0%,
+    var(--color-frost) 22%,
+    var(--color-aluminium) 48%,
+    var(--color-frost) 74%,
+    var(--color-mist) 100%
+  );
+}
+
+/* Gạch chân trượt từ trái qua khi hover */
+@utility link-underline {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    height: 1px;
+    width: 100%;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s var(--ease-silk);
+  }
+  &:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+/* Đường kẻ mảnh chuyển sắc, dùng ngăn cách các khối lớn */
+@utility hairline {
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-aluminium) 50%,
+    transparent
+  );
+}
