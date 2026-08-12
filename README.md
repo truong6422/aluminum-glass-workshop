@@ -42,15 +42,11 @@ Toàn bộ ảnh nằm trong `public/gallery/`, không phụ thuộc dịch vụ
 
 ## Nguồn nội dung
 
-Thông tin và ảnh lấy từ hai trang Facebook của xưởng:
+Thông tin và ảnh do xưởng cung cấp: tên xưởng, danh mục sản phẩm, hotline và khu vực nhận thi công.
 
-- `facebook.com/duong.chuc.7965` — trang chính: tên xưởng, danh mục sản phẩm, hotline 0962 285 629, khu vực Thái Bình
-- `facebook.com/bong.suri.524` — trang phụ: bổ sung ảnh chi tiết khoá vân tay, tay nắm mạ vàng, hoa văn kính
-
-Đã duyệt 148 ảnh từ cả hai trang, giữ lại **24 ảnh công trình**. Loại toàn bộ ảnh cá nhân, du lịch,
-ăn uống, sự kiện và ảnh có chân dung rõ mặt; cũng loại ảnh công trình còn thô và ảnh có người phản
-chiếu trong kính. Ảnh tải ở bản gốc qua photo viewer của Facebook (bản trong feed chỉ 443×590, quá
-nhỏ để dùng), rồi chuẩn hoá về tối đa 1800px, chất lượng 82 — tổng khoảng 7,4 MB.
+Đã duyệt 148 ảnh, giữ lại **24 ảnh công trình**. Loại toàn bộ ảnh cá nhân, du lịch, ăn uống, sự kiện
+và ảnh có chân dung rõ mặt; cũng loại ảnh công trình còn thô và ảnh có người phản chiếu trong kính.
+Ảnh được chuẩn hoá về tối đa 1800px, chất lượng 82 — tổng khoảng 7,4 MB.
 
 ### Chỗ cần chủ xưởng bổ sung
 
